@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание портфолио</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Создать портфолио</h1>
+        <form action="/create" method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Имя" required>
+            <input type="text" name="bio" placeholder="Биография" required>
+            <input type="text" name="telegram" placeholder="Telegram" required>
+            <input type="text" name="github" placeholder="GitHub" required>
+            <input type="text" name="skills" placeholder="Навыки (через запятую)" required>
+            <input type="file" name="avatar">
+
+            <label style="display: block; margin-top: 10px;">
+                <input type="checkbox" name="vip"> VIP статус
+            </label>
+
+            <button type="submit" style="margin-top: 15px;">Создать</button>
+        </form>
+        <a href="/">← Назад</a>
+    </div>
+</body>
+</html>

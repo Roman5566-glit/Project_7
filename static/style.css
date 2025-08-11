@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0f0f0f;
+    color: #f2f2f2;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+h1, h2 {
+    color: #ffffff;
+}
+
+a {
+    color: #00c3ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-bottom: 30px;
+    background-color: #00ff99;
+    color: #000;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    background-color: #00cc7a;
+    color: white;
+}
+
+/* Grid for portfolio cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Card Styling */
+.card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: block;
+    border: 2px solid #00ff99;
+}
+
+.card h2 {
+    text-align: center;
+    font-size: 1.3em;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 0.95em;
+    color: #ccc;
+    margin: 5px 0;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #aaff00;
+}
+
+.card a:hover {
+    color: #d4ff00;
+}
+
+/* Inputs and forms */
+input, textarea {
+    width: 100%;
+    background-color: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 10px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: #00ff99;
+    color: black;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #00cc7a;
+}
+
+/* For skill tags */
+.skill-badge {
+    background-color: #2a2a2a;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    padding: 4px 10px;
+    margin: 3px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    display: inline-block;
+}

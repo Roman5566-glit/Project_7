@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все портфолио</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Все портфолио</h1>
+        <a href="{{ url_for('create') }}" class="btn">Создать портфолио</a>
+        <div class="grid">
+            {% for p in portfolios %}
+            <div class="card">
+                <img src="{{ url_for('static', filename=p[6] if p[6] else 'placeholder.png') }}" alt="avatar">
+                <h2>
+                    <a href="{{ url_for('view_portfolio', uuid=p[1]) }}" target="_blank">{{ p[2] }}</a>
+                </h2>
+                <p>{{ p[3] }}</p>
+                <p><strong>GitHub:</strong> <a href="{{ p[4] }}" target="_blank">{{ p[4] }}</a></p>
+                <p><strong>Telegram:</strong> <a href="{{ p[5] }}" target="_blank">{{ p[5] }}</a></p>
+                <p><strong>Навыки:</strong> {{ p[7] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

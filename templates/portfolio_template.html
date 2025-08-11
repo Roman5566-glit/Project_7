@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Портфолио {{ name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+            transition: 0.3s ease;
+            {% if vip %}
+            border: 2px solid gold;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+            {% endif %}
+        }
+
+        .vip-badge {
+            background: gold;
+            color: black;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .avatar {
+            max-width: 200px;
+            border-radius: 10px;
+            border: 3px solid {% if vip %}gold{% else %}#444{% endif %};
+            box-shadow: {% if vip %}0 0 20px gold{% else %}0 0 10px #000{% endif %};
+            animation: {% if vip %}glow 1.5s infinite alternate{% endif %};
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px gold; }
+            to { box-shadow: 0 0 20px gold; }
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 15px;
+            color: #ffffff;
+        }
+
+        h3 {
+            color: #cccccc;
+            margin-top: 25px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: #333;
+            color: #ddd;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            background: crimson;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: darkred;
+        }
+
+        a {
+            color: #4eaaff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            {% if vip %}
+                <div class="vip-badge">🌟 VIP Портфолио</div>
+            {% endif %}
+
+            {% if avatar %}
+                <img class="avatar" src="{{ url_for('static', filename=avatar) }}" alt="Аватар {{ name }}">
+            {% endif %}
+
+            <h2>{{ name }}</h2>
+            <p>{{ bio }}</p>
+
+            {% if telegram %}
+                <p><strong>Telegram:</strong>
+                    <a href="https://t.me/{{ telegram | replace('@', '') }}" target="_blank">
+                        {{ telegram }}
+                    </a>
+                </p>
+            {% endif %}
+
+            <h3>Навыки</h3>
+            <div>
+                {% for skill in skills %}
+                    <span class="skill-badge">{{ skill }}</span>
+                {% endfor %}
+            </div>
+
+            <h3>GitHub проекты</h3>
+            <div>
+                {% for project in projects %}
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>{{ project.title }}</strong></p>
+                        <p>{{ project.description }}</p>
+                        <a href="{{ project.link }}" target="_blank">Перейти к проекту</a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <form action="/delete/{{ uuid }}" method="post" style="margin-top: 30px;">
+                <button type="submit" onclick="return confirm('Удалить портфолио?')">🗑️ Удалить портфолио</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
